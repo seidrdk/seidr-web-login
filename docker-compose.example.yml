@@ -1,0 +1,13 @@
+services:
+  seidr-web-login:
+    build: .
+    container_name: seidr-web-login
+    ports:
+      - "127.0.0.1:8088:80"
+    networks:
+      - seidr_net
+    restart: unless-stopped
+
+networks:
+  seidr_net:
+    external: true
