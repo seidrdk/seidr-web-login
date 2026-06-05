@@ -8,9 +8,19 @@ The container binds to `127.0.0.1:8088:80`.
 
 ## Host Nginx Routes
 
-- `seidr.dk/` -> `127.0.0.1:8088`
 - `seidr.dk/login` -> `127.0.0.1:8088/login.html`
-- `seidr.dk/app` -> real app container, not this repo
+
+The current temporary production target exposes only:
+
+- `http://seidr.dk/login`
+
+These are not public yet:
+
+- `http://seidr.dk/`
+- `http://seidr.dk/app`
+- `http://seidr.dk/services/*`
+
+The Nginx example exposes only `/login` and the static assets required by the login page.
 
 Existing `aipmohub.cloud` setup remains untouched.
 

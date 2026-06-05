@@ -24,6 +24,7 @@ jobs:
           test -f public/auth.js
           test -f public/main.js
           test -f docker-compose.example.yml
+          test -f nginx/seidr.dk.conf
 
       - name: Check forbidden files and folders do not exist
         run: |
@@ -32,9 +33,15 @@ jobs:
 
       - name: Check forbidden text does not appear
         run: |
-          ! grep -R "admin.seidr.dk" .
-          ! grep -R "seidr_internal" .
+          forbidden_admin="$(printf '%s.%s' 'admin' 'seidr.dk')"
+          forbidden_network="$(printf '%s_%s' 'seidr' 'internal')"
+          ! grep -R "$forbidden_admin" .
+          ! grep -R "$forbidden_network" .
+          ! grep -R "proxy_pass http://127.0.0.1:3000" .
+          ! grep -R "proxy_pass http://127.0.0.1:5678" .
           ! grep -R "service-role" public/ || true
+          grep -R "proxy_pass http://127.0.0.1:8088/login.html" nginx/seidr.dk.conf
+          grep -R "return 404;" nginx/seidr.dk.conf
 
       - name: Build Docker image
         run: docker build -t seidr-web-login:test .

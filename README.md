@@ -19,9 +19,21 @@ It does not own:
 - calculation software
 - backend authentication gateway
 
+Current temporary production target:
+
+- http://seidr.dk/login
+
+The following are not public yet:
+
+- http://seidr.dk/
+- http://seidr.dk/app
+- http://seidr.dk/services/*
+
 After successful Supabase login, browser redirects to /app.
 
 The /app route is handled by another Docker container on the VPS through host Nginx.
+
+This repo must not proxy /app or /services/*.
 
 Runtime target:
 
