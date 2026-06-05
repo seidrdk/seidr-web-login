@@ -19,21 +19,21 @@ It does not own:
 - calculation software
 - backend authentication gateway
 
-After successful Supabase login, the browser redirects to /app.
+After successful Supabase login, browser redirects to /app.
 
-The /app route is handled by another Docker container on the VPS through Nginx.
+The /app route is handled by another Docker container on the VPS through host Nginx.
 
 Runtime target:
 
-- Docker container name: seidr-web-login
-- Bound locally on VPS: 127.0.0.1:8088:80
+- container name: seidr-web-login
+- local VPS binding: 127.0.0.1:8088:80
 - Docker network: seidr_net
 
 Security:
 
-Browser-side Supabase login only handles the login UI.
+Browser-side Supabase login only handles login UI.
 
-Backend routes and /app protection are handled outside this repo.
+Backend route protection is handled outside this repo.
 
 GitHub repo:
 

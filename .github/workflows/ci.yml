@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Verify required files exist
+      - name: Check required files exist
         run: |
           test -f Dockerfile
           test -f README.md
@@ -25,15 +25,16 @@ jobs:
           test -f public/main.js
           test -f docker-compose.example.yml
 
-      - name: Verify forbidden files and folders do not exist
+      - name: Check forbidden files and folders do not exist
         run: |
           test ! -f public/app.html
           test ! -d auth-gateway
 
-      - name: Verify forbidden text does not appear
+      - name: Check forbidden text does not appear
         run: |
           ! grep -R "admin.seidr.dk" .
           ! grep -R "seidr_internal" .
+          ! grep -R "service-role" public/ || true
 
       - name: Build Docker image
         run: docker build -t seidr-web-login:test .

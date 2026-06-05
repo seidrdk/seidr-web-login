@@ -1,8 +1,10 @@
 # Deployment Notes
 
-Build this repo as the `seidr-web-login` Docker image.
+This repo builds a static Docker container.
 
-Run it on the VPS bound to `127.0.0.1:8088`.
+The container runs on the VPS as `seidr-web-login`.
+
+The container binds to `127.0.0.1:8088:80`.
 
 ## Host Nginx Routes
 
