@@ -1,29 +1,19 @@
 # Deployment Notes
 
-This repo builds a static Docker container.
+Build or pull this repo on the VPS from GitHub.
 
-The container runs on the VPS as `seidr-web-login`.
+Run the container bound to `127.0.0.1:8088`.
 
-The container binds to `127.0.0.1:8088:80`.
+Apply `nginx/seidr.dk.conf` only when ready.
 
-## Host Nginx Routes
-
-- `seidr.dk/login` -> `127.0.0.1:8088/login.html`
-
-The current temporary production target exposes only:
+The current safe public route is only:
 
 - `http://seidr.dk/login`
 
-These are not public yet:
+Do not expose `/app` or `/services/*` yet.
 
-- `http://seidr.dk/`
-- `http://seidr.dk/app`
-- `http://seidr.dk/services/*`
+The container runs as `seidr-web-login` and binds to `127.0.0.1:8088:80`.
 
-The Nginx example exposes only `/login` and the static assets required by the login page.
+Docker network: `seidr_net`.
 
-Existing `aipmohub.cloud` setup remains untouched.
-
-Hostinger may remain DNS manager.
-
-VPS is the runtime.
+Optional VPS auto-update support is documented in `docs/vps_auto_update.md`.

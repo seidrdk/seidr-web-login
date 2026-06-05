@@ -1,0 +1,11 @@
+[Unit]
+Description=Run SEIDR web login update periodically
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Persistent=true
+Unit=seidr-web-login-update.service
+
+[Install]
+WantedBy=timers.target

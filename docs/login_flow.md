@@ -1,9 +1,8 @@
 # Login Flow
 
-1. User opens `seidr.dk`.
-2. During the temporary production phase, the public entry point is `seidr.dk/login`.
-3. User signs in at `seidr.dk/login`.
-4. Supabase authenticates email/password.
-5. On success, the browser redirects to `/app`.
-6. `/app` is handled by another Docker container on the VPS through host Nginx.
-7. This repo does not serve or proxy `/app`.
+1. User opens `http://seidr.dk/login`.
+2. `login.html` loads CSS and JS assets.
+3. User enters email/password.
+4. Supabase authenticates.
+5. On success, browser redirects to `/app`.
+6. `/app` is intentionally blocked/not active until the real app route is enabled.

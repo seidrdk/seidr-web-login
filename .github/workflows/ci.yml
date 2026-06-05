@@ -23,8 +23,12 @@ jobs:
           test -f public/supabaseClient.js
           test -f public/auth.js
           test -f public/main.js
-          test -f docker-compose.example.yml
           test -f nginx/seidr.dk.conf
+          test -f ops/update-seidr-web-login.sh
+          test -f ops/seidr-web-login-update.service
+          test -f ops/seidr-web-login-update.timer
+          test -f docker-compose.example.yml
+          test -f docs/vps_auto_update.md
 
       - name: Check forbidden files and folders do not exist
         run: |
@@ -37,11 +41,38 @@ jobs:
           forbidden_network="$(printf '%s_%s' 'seidr' 'internal')"
           ! grep -R "$forbidden_admin" .
           ! grep -R "$forbidden_network" .
-          ! grep -R "proxy_pass http://127.0.0.1:3000" .
-          ! grep -R "proxy_pass http://127.0.0.1:5678" .
-          ! grep -R "service-role" public/ || true
+
+      - name: Check temporary Nginx route model
+        run: |
+          grep -R "location = /login" nginx/seidr.dk.conf
           grep -R "proxy_pass http://127.0.0.1:8088/login.html" nginx/seidr.dk.conf
-          grep -R "return 404;" nginx/seidr.dk.conf
+          grep -R "location = /styles.css" nginx/seidr.dk.conf
+          grep -R "location = /main.js" nginx/seidr.dk.conf
+          grep -R "location = /auth.js" nginx/seidr.dk.conf
+          grep -R "location = /supabaseClient.js" nginx/seidr.dk.conf
+          grep -R "location = /" nginx/seidr.dk.conf
+          grep -R "location = /app" nginx/seidr.dk.conf
+          grep -R "location /app/" nginx/seidr.dk.conf
+          grep -R "location ^~ /services/" nginx/seidr.dk.conf
+          grep -R "return 403;" nginx/seidr.dk.conf
+          ! grep -R "proxy_pass http://127.0.0.1:3000" nginx/seidr.dk.conf
+          ! grep -R "proxy_pass http://127.0.0.1:5678" nginx/seidr.dk.conf
+
+      - name: Check Docker and Supabase placeholders
+        run: |
+          grep -R "seidr_net" docker-compose.example.yml
+          grep -R "seidr_net" ops/update-seidr-web-login.sh
+          grep -R "127.0.0.1:8088:80" ops/update-seidr-web-login.sh
+          grep -R "https://YOUR_PROJECT.supabase.co" public/supabaseClient.js
+          grep -R "YOUR_SUPABASE_ANON_KEY" public/supabaseClient.js
+          service_role_upper="$(printf '%s_%s' 'SERVICE' 'ROLE')"
+          service_role_lower="$(printf '%s_%s' 'service' 'role')"
+          sb_secret_prefix="$(printf '%s_%s' 'sb' 'secret')"
+          sb_project_prefix="$(printf '%s_' 'sbp')"
+          ! grep -R "$service_role_upper" .
+          ! grep -R "$service_role_lower" .
+          ! grep -R "$sb_secret_prefix" .
+          ! grep -R "$sb_project_prefix" .
 
       - name: Build Docker image
         run: docker build -t seidr-web-login:test .

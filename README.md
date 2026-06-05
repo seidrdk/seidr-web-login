@@ -1,45 +1,22 @@
 # SEIDR Web Login
 
-This repository is only the outbound public login shell for seidr.dk.
+This repo provides the public login page for `seidr.dk/login`.
 
-It owns:
+This repo does not own `/app`.
 
-- seidr.dk/
-- seidr.dk/login
+This repo does not own `/services/*`.
 
-It does not own:
+Temporary Nginx config exposes only `/login` and required static assets.
 
-- seidr.dk/app
-- AI PMO Hub
-- n8n
-- Data Harmonizer
-- Agent Gateway
-- local LLM/model gateway
-- metrics
-- calculation software
-- backend authentication gateway
+`/`, `/app`, and `/services/*` are blocked for now.
 
-Current temporary production target:
-
-- http://seidr.dk/login
-
-The following are not public yet:
-
-- http://seidr.dk/
-- http://seidr.dk/app
-- http://seidr.dk/services/*
-
-After successful Supabase login, browser redirects to /app.
-
-The /app route is handled by another Docker container on the VPS through host Nginx.
-
-This repo must not proxy /app or /services/*.
+After successful Supabase login, browser redirects to `/app`.
 
 Runtime target:
 
-- container name: seidr-web-login
-- local VPS binding: 127.0.0.1:8088:80
-- Docker network: seidr_net
+- container name: `seidr-web-login`
+- local VPS binding: `127.0.0.1:8088:80`
+- Docker network: `seidr_net`
 
 Security:
 
@@ -50,3 +27,5 @@ Backend route protection is handled outside this repo.
 GitHub repo:
 
 https://github.com/seidrdk/seidr-web-login
+
+Optional VPS auto-update support is documented in `docs/vps_auto_update.md`.

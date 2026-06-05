@@ -1,0 +1,9 @@
+[Unit]
+Description=Update SEIDR web login container
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+Environment=SEIDR_WEB_LOGIN_REPO_DIR=/opt/seidr-web-login
+ExecStart=/opt/seidr-web-login/ops/update-seidr-web-login.sh
